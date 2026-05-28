@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Organizacional - Sistema de Gestión Financiera</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        
+        .info-section {
+            margin-top: 40px;
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .info-section ul {
+            list-style-position: inside;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .info-section li {
+            margin-bottom: 10px;
+        }
+        
+        .info-section strong {
+            color: #764ba2;
+        }
+        
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Estructura Organizacional</h1>
+            <p>Sistema de Gestión Financiera - ALyC / AN</p>
+        </div>
+        
+        <div class="content">
+            <div class="mermaid">
+                graph TD
+                    %% Estilos Generales
+                    classDef holding fill:#f9f9f9,stroke:#333,stroke-width:2px;
+                    classDef nuevaSA fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
+                    classDef componentes fill:#fff,stroke:#0288d1,stroke-width:1px;
+                    classDef externos fill:#fff3e0,stroke:#f57c00,stroke-width:2px;
+                    classDef mercado fill:#efebe9,stroke:#5d4037,stroke-width:2px;
+
+                    %% Nodos Principales
+                    H[TU EMPRESA MADRE / HOLDING<br>Actividad comercial: Agro, Real Estate, Energía]:::holding
+                    
+                    SA[NUEVA S.A. INDEPENDIENTE<br>Objeto Social Único y Exclusivo: ALyC / AN]:::nuevaSA
+
+                    %% Componentes Internos de la Nueva S.A.
+                    Mesa[MESA DE DINERO INTERNA<br>Operadores con Examen<br>de Idoneidad de CNV]:::componentes
+                    Compliance[OF. CUMPLIMIENTO / PLA-FT<br>Director S.A. coordina auditoría<br>externa con estudio contable]:::componentes
+                    Contrapartida[CONTRAPARTIDA LÍQUIDA<br>20% a 50% del PN invertido<br>en activos de bajo riesgo]:::componentes
+
+                    SAP[SISTEMA DE GESTIÓN INTERNO Ej: SAP<br>Registra la contabilidad y el impacto en caja]:::componentes
+
+                    %% Entidades Externas y Mercados
+                    AlycI[ALYC INTEGRAL Mayorista<br>Estructura externa que liquida y compensa]:::externos
+                    
+                    Caja[CAJA DE VALORES<br>Custodia de tus activos<br>financieros a tu nombre]:::mercado
+                    Bolsa[MERCADOS LOCALES BYMA / ROFEX<br>Ejecución real del trade]:::mercado
+
+                    %% Relaciones y Flujos
+                    H -->|Es dueña del 100% de las acciones| SA
+                    
+                    SA --> Estrutura:::hidden --> Mesa
+                    SA --> Control:::hidden --> Compliance
+                    SA --> Tesoreria:::hidden --> Contrapartida
+
+                    Mesa -->|Carga la orden de compra/venta vía API| SAP
+                    SAP -->|Envía la instrucción técnica| AlycI
+                    
+                    AlycI -->|Garantiza fondos / títulos| Caja
+                    AlycI -->|Cruza la operación| Bolsa
+
+                    %% Ajuste estético para el layout de ramas internas
+                    style Estrutura fill:none,stroke:none,color:none;
+                    style Control fill:none,stroke:none,color:none;
+                    style Tesoreria fill:none,stroke:none,color:none;
+            </div>
+            
+            <div class="info-section">
+                <h2>📋 Descripción de Componentes</h2>
+                <ul>
+                    <li><strong>HOLDING:</strong> Empresa madre con actividades en Agro, Real Estate y Energía</li>
+                    <li><strong>NUEVA S.A.:</strong> Entidad independiente enfocada en ALyC (Agencia de Bolsa y Casas de Bolsa) y AN (Agencia de Negociación)</li>
+                    <li><strong>Mesa de Dinero:</strong> Operadores regulados por CNV</li>
+                    <li><strong>Compliance/PLA-FT:</strong> Oficina de cumplimiento normativo</li>
+                    <li><strong>Contrapartida Líquida:</strong> Inversión defensiva (20-50% del patrimonio neto)</li>
+                    <li><strong>SAP:</strong> Sistema interno de gestión contable</li>
+                    <li><strong>ALYC Integral:</strong> Broker mayorista externo</li>
+                    <li><strong>Caja de Valores:</strong> Custodia de activos</li>
+                    <li><strong>Mercados:</strong> BYMA y ROFEX para ejecución de operaciones</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Estructura Organizacional | Generado con Mermaid.js</p>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>
